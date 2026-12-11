@@ -179,6 +179,15 @@
               </div>
 
             </form>
+
+            <div class="form-success" id="form-success">
+              <div class="ok-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <h3>تم استلام شكوتك ✅</h3>
+              <p>شكراً إنك قولتيلنا. هنراجع الشكوى ونتواصل معاك على البيانات اللي كتبتيها في أقرب وقت.</p>
+            </div>
+
           </div>
 
           <div>
@@ -296,6 +305,39 @@
       </div>
     </div>
   </footer>
+
+
+<style>
+  .form-success{
+    display:none;
+    text-align:center;
+    padding:2.2rem 1.4rem;
+    border:1px solid #cfe9d8;
+    background:#f2fbf5;
+    border-radius:18px;
+  }
+  .form-success .ok-icon{
+    width:56px;height:56px;margin:0 auto 1rem;
+    display:flex;align-items:center;justify-content:center;
+    border-radius:50%;background:#d6f2e1;color:#1f8a4c;
+  }
+  .form-success h3{margin:0 0 .6rem;font-size:1.35rem;color:#14603a;}
+  .form-success p{margin:0;color:#3c5a4a;line-height:1.9;}
+</style>
+
+<script>
+  document.querySelectorAll("form.form-grid").forEach(function (form) {
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var success = document.getElementById("form-success");
+      form.style.display = "none";
+      if (success) {
+        success.style.display = "block";
+        success.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
